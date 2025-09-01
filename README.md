@@ -1,40 +1,39 @@
+# Check uv installation
+uv --version
 
-```uv --version
-```
+# Check if uv is in PATH
+python -c "import shutil; print(shutil.which('uv'))"
 
+# Install uv if not available
+pip install uv
 
-```import shutil
-print(shutil.which("uv"))```
+# Create new project
+uv init AI_Travel_Planner
+cd AI_Travel_Planner
 
-```pip install uv```
+# Check available Python versions
+uv python list
 
-```uv init AI_Travel_Planner```
+# Install specific Python version
+uv python install cpython-3.10.18-windows-x86_64-none
 
-```uv pip list```
+# Deactivate conda if active
+conda deactivate
 
-```uv python list```
+# Create virtual environment
+uv venv env --python cpython-3.10.18-windows-x86_64-none
 
-```uv python install ypy-3.10.16-windows-x86_64-none```
+# Activate virtual environment
+env\Scripts\activate.bat
 
-```uv python list```
+# Add dependencies
+uv add pandas streamlit fastapi uvicorn
 
-```uv venv env --python cpython-3.10.18-windows-x86_64-none```
+# Check installed packages
+uv pip list
 
-```uv add pandas```
-
-#if you have conda then first deactivate that
-```conda deactivate```
-
-```uv venv env --python cpython-3.10.18-windows-x86_64-none```
-
-## use this command from your virtual env
-```C:\Users\sunny\AI_Trip_Planner\env\Scripts\activate.bat```
-
-
-```
+# Run Streamlit app
 streamlit run streamlit_app.py
-```
 
-```
+# Run FastAPI app
 uvicorn main:app --reload --port 8000
-```
